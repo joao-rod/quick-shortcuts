@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+	<head>
+		<meta charset="utf-8">
+		<title>Quick Shortcuts</title>
+		<link rel="stylesheet" href="css/base.css">
+		<link rel="stylesheet" href="css/home.css">
+		<link rel="stylesheet" href="css/detail.css">
+		<link rel="stylesheet" href="css/drawer.css">
+	</head>
+
+	<body>
+		<template id="logo-tpl">
+			<svg class="logo" viewBox="0 0 256 256" aria-hidden="true">
+				<defs>
+					<linearGradient id="lg-a" x1="0" y1="0" x2="0" y2="1">
+						<stop offset="0" stop-color="#5cf0b0" />
+						<stop offset="1" stop-color="#2fc685" />
+					</linearGradient>
+				</defs>
+				<rect x="8" y="8" width="240" height="240" rx="58" fill="#1f2530" stroke="#323844" stroke-width="3" />
+				<rect x="56" y="56" width="66" height="66" rx="18" fill="url(#lg-a)" />
+				<path d="M80 74v30l24-15z" fill="#0b2a1c" />
+				<rect x="134" y="56" width="66" height="66" rx="18" fill="#3a4354" />
+				<rect x="56" y="134" width="66" height="66" rx="18" fill="#3a4354" />
+				<rect x="134" y="134" width="66" height="66" rx="18" fill="#4a5568" />
+			</svg>
+		</template>
+
+		<!-- ===================== HOME ===================== -->
+		<section class="view" id="home">
+			<header class="topbar">
+				<span data-logo></span>
+				<div class="title">
+					<h1>Quick <span class="sub">Shortcuts</span></h1>
+					<p id="home-summary"></p>
+				</div>
+				<button class="btn md primary" id="home-add" data-icon="plus">Novo atalho</button>
+				<button class="icon-btn" id="home-settings" title="Configurações" data-icon="settings"></button>
+			</header>
+			<div class="grid-scroll" id="home-grid-wrap">
+				<div class="grid" id="home-grid"></div>
+			</div>
+			<div class="empty-home" id="home-empty" hidden>
+				<span data-logo></span>
+				<h2>Nenhum atalho ainda</h2>
+				<p>Crie um atalho para cada projeto Docker Compose: escolha a pasta, os comandos de iniciar e parar, e
+					pronto.</p>
+				<button class="btn md primary" id="home-empty-add" data-icon="plus">Criar primeiro atalho</button>
+			</div>
+		</section>
+
+		<!-- ===================== DETALHE ===================== -->
+		<section class="view" id="detail" hidden>
+			<header class="topbar">
+				<button class="icon-btn" id="detail-back" title="Voltar (Esc)" data-icon="back"></button>
+				<span id="detail-icon"></span>
+				<div class="title">
+					<h1 id="detail-name"></h1>
+					<p class="mono" id="detail-path"></p>
+				</div>
+				<div class="pill" id="detail-status" data-s="unknown"><span class="dot"></span><span
+						class="label"></span></div>
+				<button class="icon-btn" id="detail-edit" title="Editar atalho" data-icon="edit"></button>
+			</header>
+			<div class="actions" id="detail-actions">
+				<button class="btn primary" data-action="start" data-icon="play">Iniciar</button>
+				<button class="btn stop" data-action="stop" data-icon="stop">Parar</button>
+				<button class="btn ghost" data-action="logs" data-icon="logs"
+					title="Últimas linhas de log">Logs</button>
+				<button class="btn ghost" id="detail-open" title="Abrir no navegador">Abrir <span
+						data-icon="external"></span></button>
+			</div>
+			<section class="console">
+				<div class="console-bar">
+					Saída
+					<span class="running-label" id="detail-running"></span>
+					<span class="spacer"></span>
+					<button class="link-btn danger" id="detail-cancel" hidden>Cancelar</button>
+					<button class="link-btn" id="detail-clear">Limpar</button>
+				</div>
+				<div class="console-out" id="detail-out"></div>
+			</section>
+		</section>
+
+		<div class="scrim" id="scrim"></div>
+
+		<!-- ===================== EDITOR ===================== -->
+		<aside class="drawer" id="editor" aria-label="Editar atalho">
+			<header>
+				<h2 id="editor-title">Novo atalho</h2>
+				<button class="icon-btn" data-close title="Fechar (Esc)" data-icon="close"></button>
+			</header>
+			<form class="body" id="editor-form" autocomplete="off" spellcheck="false">
+				<div class="section">Identificação</div>
+				<div class="field" data-field="name">
+					<label for="f-name">Nome<span class="req">*</span></label>
+					<input type="text" class="sans" id="f-name" name="name" maxlength="60" placeholder="Ex.: Mailpit">
+					<small class="err"></small>
+				</div>
+				<div class="field">
+					<label for="f-description">Descrição</label>
+					<input type="text" class="sans" id="f-description" name="description" maxlength="120"
+						placeholder="Ex.: SMTP de testes com interface web">
+				</div>
+				<div class="field" data-field="icon">
+					<label>Ícone<span class="req">*</span></label>
+					<div class="icon-picker" id="icon-picker"></div>
+					<small class="err"></small>
+				</div>
+
+				<div class="section">Projeto</div>
+				<div class="field" data-field="workdir">
+					<label for="f-workdir">Diretório<span class="req">*</span></label>
+					<div class="row">
+						<input type="text" id="f-workdir" name="workdir" placeholder="~/caminho/do/projeto">
+						<button type="button" class="btn sm" id="f-workdir-pick" data-icon="folder">Escolher…</button>
+					</div>
+					<small>Pasta onde os comandos rodam (a do compose.yaml).</small>
+					<small class="err"></small>
+				</div>
+				<div class="field" data-field="web_url">
+					<label for="f-web_url">Link</label>
+					<input type="text" id="f-web_url" name="web_url" placeholder="http://localhost:8080 (opcional)">
+					<small class="err"></small>
+				</div>
+
+				<div class="section">Comandos</div>
+				<div class="field" data-field="start_cmd">
+					<label for="f-start_cmd">Iniciar<span class="req">*</span></label>
+					<textarea id="f-start_cmd" name="start_cmd" rows="2"></textarea>
+					<small class="err"></small>
+				</div>
+				<div class="field" data-field="stop_cmd">
+					<label for="f-stop_cmd">Parar<span class="req">*</span></label>
+					<textarea id="f-stop_cmd" name="stop_cmd" rows="2"></textarea>
+					<small class="err"></small>
+				</div>
+				<div class="field">
+					<label for="f-status_cmd">Status</label>
+					<textarea id="f-status_cmd" name="status_cmd" rows="2"></textarea>
+					<small>Vazio = padrão. “Rodando” quando sai com código 0 e imprime algo.</small>
+				</div>
+				<div class="field">
+					<label for="f-logs_cmd">Logs</label>
+					<textarea id="f-logs_cmd" name="logs_cmd" rows="2"></textarea>
+					<small>Vazio = padrão.</small>
+				</div>
+			</form>
+			<footer>
+				<button type="button" class="btn md danger" id="editor-delete" hidden>Excluir</button>
+				<span class="spacer"></span>
+				<button type="button" class="btn md" data-close>Cancelar</button>
+				<button type="button" class="btn md primary" id="editor-save">Salvar</button>
+			</footer>
+		</aside>
+
+		<!-- ===================== CONFIGURAÇÕES GERAIS ===================== -->
+		<aside class="drawer" id="settings" aria-label="Configurações">
+			<header>
+				<h2>Configurações</h2>
+				<button class="icon-btn" data-close title="Fechar (Esc)" data-icon="close"></button>
+			</header>
+			<div class="body">
+				<div class="section">Aplicativo</div>
+				<div class="info-card" id="launcher-card" data-s="missing">
+					<div class="txt">
+						<b>Atalho no menu de aplicativos</b>
+						<span class="d"><span class="badge"></span><span id="launcher-desc">Verificando…</span></span>
+					</div>
+					<div class="btns" id="launcher-btns"></div>
+				</div>
+				<label class="toggle" id="tray-toggle" hidden>
+					<input type="checkbox" id="s-close-to-tray">
+					<span class="switch"></span>
+					<span>
+						<b>Fechar para a bandeja</b>
+						<span class="d">Fechar a janela só a esconde; o app continua no ícone da bandeja. Use “Sair” no
+							menu da bandeja para encerrar.</span>
+					</span>
+				</label>
+				<div class="section">Dados</div>
+				<div class="path-note">Atalhos salvos em <span id="catalog-path"></span></div>
+			</div>
+			<footer>
+				<span class="spacer"></span>
+				<button type="button" class="btn md" data-close>Fechar</button>
+			</footer>
+		</aside>
+
+		<div class="toasts" id="toasts"></div>
+		<script type="module" src="js/main.js"></script>
+	</body>
+
+</html>

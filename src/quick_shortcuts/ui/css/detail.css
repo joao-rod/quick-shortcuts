@@ -1,0 +1,108 @@
+/* Detalhe de um atalho: ações + console. */
+.actions {
+	display: grid;
+	grid-template-columns: 1fr 1fr auto auto;
+	gap: 10px;
+}
+
+.actions.no-url {
+	grid-template-columns: 1fr 1fr auto;
+}
+
+.console {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	background: var(--panel);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	overflow: hidden;
+}
+
+.console-bar {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: 40px;
+	padding: 0 8px 0 14px;
+	border-bottom: 1px solid var(--line);
+	font-size: 12px;
+	color: var(--muted);
+	font-weight: 600;
+	letter-spacing: .04em;
+	text-transform: uppercase;
+}
+
+.console-bar .spacer {
+	flex: 1;
+}
+
+.console-bar .running-label {
+	color: var(--amber);
+	text-transform: none;
+	letter-spacing: 0;
+	font-weight: 500;
+}
+
+.console-out {
+	flex: 1;
+	overflow: auto;
+	padding: 12px 14px 16px;
+	font: 12.5px/1.6 var(--mono);
+	user-select: text;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.ln {
+	display: flex;
+	gap: 12px;
+}
+
+.ln .t {
+	color: var(--faint);
+	flex: none;
+	user-select: none;
+}
+
+.ln .m {
+	min-width: 0;
+}
+
+.ln.cmd {
+	margin-top: 8px;
+}
+
+.ln.cmd:first-child {
+	margin-top: 0;
+}
+
+.ln.cmd .m {
+	color: var(--blue);
+}
+
+.ln.ok .m {
+	color: var(--green);
+}
+
+.ln.err .m {
+	color: var(--red);
+}
+
+.ln.warn .m {
+	color: var(--amber);
+}
+
+.ln.info .m {
+	color: var(--muted);
+	font-style: italic;
+}
+
+.console-out .empty {
+	height: 100%;
+	display: grid;
+	place-items: center;
+	color: var(--faint);
+	font: 13px var(--sans);
+}

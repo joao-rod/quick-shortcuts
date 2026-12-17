@@ -39,6 +39,7 @@ export class EditorView {
 			start_cmd: this.state.defaults.start_cmd,
 			stop_cmd: this.state.defaults.stop_cmd,
 			status_cmd: "", logs_cmd: "",
+			open_in_vscode: false,
 			icon: {
 				kind: "builtin",
 				name: "box",
@@ -59,6 +60,7 @@ export class EditorView {
 		const data = { id: this.id || "", icon: this.#iconPayload() };
 
 		for (const name of TEXT_FIELDS) data[name] = this.form.elements[name].value;
+		data.open_in_vscode = this.form.elements.open_in_vscode.checked;
 
 		const btn = $("#editor-save");
 		btn.disabled = true;
@@ -83,6 +85,7 @@ export class EditorView {
 		$("#editor-delete").hidden = !id;
 
 		for (const name of TEXT_FIELDS) this.form.elements[name].value = data[name] ?? "";
+		this.form.elements.open_in_vscode.checked = !!data.open_in_vscode;
 
 		this.form.elements.status_cmd.placeholder = this.state.defaults.status_cmd;
 		this.form.elements.logs_cmd.placeholder = this.state.defaults.logs_cmd;

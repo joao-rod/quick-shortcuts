@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import webbrowser
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -16,6 +17,7 @@ from .desktop.bridge import UiBridge
 from .desktop.launcher import DesktopLauncher
 from .meta import APP_DESCRIPTION, APP_NAME
 from .services.controller import ShortcutController
+from .services.opener import FolderOpener, OpenError
 
 
 class Api:
@@ -75,6 +77,26 @@ class Api:
 
         if shortcut and shortcut.web_url:
             webbrowser.open(shortcut.web_url)
+
+    def open_folder(self, shortcut_id: str) -> dict[str, Any]:
+        return self._open_with(shortcut_id, FolderOpener.file_manager)
+
+    def open_vscode(self, shortcut_id: str) -> dict[str, Any]:
+        return self._open_with(shortcut_id, FolderOpener.vscode)
+
+    def _open_with(
+        self, shortcut_id: str, opener: Callable[[Path], None]
+    ) -> dict[str, Any]:
+        shortcut = self._store.get(shortcut_id)
+        if shortcut is None:
+            return {"ok": False, "error": "Atalho não encontrado."}
+
+        try:
+            opener(shortcut.cwd)
+        except OpenError as exc:
+            return {"ok": False, "error": str(exc)}
+
+        return {"ok": True}
 
     def save_shortcut(self, data: dict[str, Any]) -> dict[str, Any]:
         try:

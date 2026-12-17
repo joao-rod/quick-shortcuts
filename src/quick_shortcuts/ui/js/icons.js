@@ -83,8 +83,10 @@ export const UI = {
 	back: stroke('<path d="M15 5l-7 7 7 7"/>', 2),
 	edit: stroke('<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>'),
 	settings: stroke('<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>'),
+	chevron: stroke('<path d="m6 9 6 6 6-6"/>', 2),
 	plus: stroke('<path d="M12 5v14M5 12h14"/>', 2),
 	close: stroke('<path d="M6 6l12 12M18 6 6 18"/>', 2),
+	vscode: stroke('<path d="M17 3 7.5 12 17 21l3.5-1.7V4.7z"/><path d="M17 3v18M17 16.5 5 7.5 3.5 9l13.5 12M17 7.5 5 16.5 3.5 15"/>'),
 	folder: stroke('<path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>'),
 };
 

@@ -1,6 +1,7 @@
 import { backend } from "../backend.js";
 import { ConsoleView } from "../components/console.js";
 import { toast } from "../components/feedback.js";
+import { Menu } from "../components/menu.js";
 import { $, $$ } from "../dom.js";
 import { iconTile } from "../icons.js";
 import { STATUS_LABELS } from "../state.js";
@@ -19,7 +20,10 @@ export class DetailView {
 			btn.onclick = () => this.#run(btn.dataset.action);
 		}
 
-		$("#detail-open").onclick = () => backend.open_url(this.id);
+		this.openMenu = new Menu($("#detail-open"), $("#detail-open-menu"));
+		$("#open-browser").onclick = () => backend.open_url(this.id);
+		$("#open-folder").onclick = () => this.#openWith("open_folder");
+		$("#open-vscode").onclick = () => this.#openWith("open_vscode");
 		$("#detail-cancel").onclick = () => backend.cancel(this.id);
 		$("#detail-clear").onclick = () => {
 			backend.clear_output(this.id);
@@ -29,6 +33,7 @@ export class DetailView {
 
 	async show(id) {
 		this.id = id;
+		this.openMenu.close();
 		this.render();
 		this.console.render(await backend.get_output(id));
 	}
@@ -50,14 +55,19 @@ export class DetailView {
 		$("[data-action=start]", this.el).disabled = item.busy || item.status === "running";
 		$("[data-action=stop]", this.el).disabled = item.busy || item.status === "stopped";
 		$("[data-action=logs]", this.el).disabled = item.busy;
-		$("#detail-open").hidden = !item.web_url;
-		$("#detail-actions").classList.toggle("no-url", !item.web_url);
+		$("#open-browser").hidden = !item.web_url;
+		$("#open-vscode").hidden = !item.open_in_vscode;
 		$("#detail-cancel").hidden = !item.busy;
 		$("#detail-running").textContent = item.busy && item.label ? `· ${item.label}` : "";
 	}
 
 	appendOutput(lines) {
 		this.console.append(lines);
+	}
+
+	async #openWith(method) {
+		const res = await backend[method](this.id);
+		if (!res.ok) toast(res.error, "err");
 	}
 
 	async #run(action) {

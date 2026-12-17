@@ -110,7 +110,7 @@ class App {
 
 	#onKey(e) {
 		if (e.key === "Escape") {
-			if (dismissDialog() || Drawer.closeTop()) return;
+			if (dismissDialog() || Drawer.closeTop() || this.detail.openMenu.close()) return;
 			if (this.current) this.goHome();
 		} else if ((e.ctrlKey || e.metaKey) && e.key === "s" && this.editor.isOpen) {
 			e.preventDefault();

@@ -64,13 +64,20 @@
 						class="label"></span></div>
 				<button class="icon-btn" id="detail-edit" title="Editar atalho" data-icon="edit"></button>
 			</header>
-			<div class="actions" id="detail-actions">
+			<div class="actions">
 				<button class="btn primary" data-action="start" data-icon="play">Iniciar</button>
 				<button class="btn stop" data-action="stop" data-icon="stop">Parar</button>
 				<button class="btn ghost" data-action="logs" data-icon="logs"
 					title="Últimas linhas de log">Logs</button>
-				<button class="btn ghost" id="detail-open" title="Abrir no navegador">Abrir <span
-						data-icon="external"></span></button>
+				<div class="menu-wrap">
+					<button class="btn ghost" id="detail-open" aria-haspopup="menu" aria-expanded="false">Abrir <span
+							data-icon="chevron"></span></button>
+					<div class="menu" id="detail-open-menu" role="menu" hidden>
+						<button role="menuitem" id="open-browser" data-icon="external">Navegador</button>
+						<button role="menuitem" id="open-folder" data-icon="folder">Gerenciador de arquivos</button>
+						<button role="menuitem" id="open-vscode" data-icon="vscode">VS Code</button>
+					</div>
+				</div>
 			</div>
 			<section class="console">
 				<div class="console-bar">
@@ -125,6 +132,15 @@
 					<input type="text" id="f-web_url" name="web_url" placeholder="http://localhost:8080 (opcional)">
 					<small class="err"></small>
 				</div>
+				<label class="toggle">
+					<input type="checkbox" name="open_in_vscode">
+					<span class="switch"></span>
+					<span>
+						<b>Abrir com VS Code</b>
+						<span class="d">Adiciona o VS Code às opções de “Abrir” (<code>code&nbsp;.</code> no
+							diretório).</span>
+					</span>
+				</label>
 
 				<div class="section">Comandos</div>
 				<div class="field" data-field="start_cmd">

@@ -13,6 +13,7 @@ Aplicação desktop desenvolvida em Python para **organizar, executar e monitora
 - **Execução de comandos:** iniciar e interromper comandos personalizados em diretórios específicos.
 - **Monitoramento de logs:** acompanhar a saída dos processos, mantendo os registros ao navegar entre as telas.
 - **Execução paralela:** permite executar comandos de diferentes atalhos simultaneamente.
+- **Abertura rápida:** menu “Abrir” com endereço web no navegador, diretório no gerenciador de arquivos e, se habilitado no atalho, VS Code (`code .`).
 - **Atalhos personalizados:** configurar nome, descrição, ícone, diretório de trabalho, endereço web e comandos.
 - **Ícones personalizados:** utilização de ícones integrados ou imagens próprias.
 - **Bandeja do sistema:** minimizar a aplicação, restaurar a janela, interromper processos em execução ou encerrar o programa.

@@ -66,6 +66,7 @@ class Shortcut:
     status_cmd: str | None = None
     logs_cmd: str | None = None
     web_url: str = ""
+    open_in_vscode: bool = False
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> Shortcut:
@@ -84,6 +85,8 @@ class Shortcut:
 
         for key in ("status_cmd", "logs_cmd"):
             values[key] = _clean(values.get(key)) or None
+
+        values["open_in_vscode"] = bool(values.get("open_in_vscode"))
 
         values.setdefault("id", "")
         values.setdefault("name", "")
